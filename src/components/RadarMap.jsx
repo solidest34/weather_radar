@@ -7,6 +7,9 @@ import { formatRadarTime } from '../weather.js';
 
 function MapActions({ city, onMapPick }) {
   const map = useMap();
+  useEffect(() => {
+    map.attributionControl.setPrefix(false);
+  }, [map]);
   const buttonRef = useRef(null);
   useEffect(() => { DomEvent.disableClickPropagation(buttonRef.current); }, []);
   useEffect(() => {
